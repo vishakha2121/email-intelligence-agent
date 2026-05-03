@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///database/email_agent.db
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      - ../database:/app/database
+      - ../backend/credentials:/app/credentials
+      - ../logs:/app/logs
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+# To run: docker-compose up -d
+# To stop: docker-compose down
